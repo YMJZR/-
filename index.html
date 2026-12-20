@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我在哪一圈？——北大世界体系地图</title>
+  <meta name="description" content="把沃勒斯坦的世界体系折叠进燕园：一张可以交互的北大世界体系地图。现实世界与燕园学科两层同心圆，40 个国家、14 个北大节点、可点击的关系连线、五把观察透镜与权重实验室。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23F4EFE4'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23A83226' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%231B1F2A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23A83226'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#atlas">跳到地图</a>
+
+  <header class="site-head" id="siteHead">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-seal" aria-hidden="true">燕园</span>
+        <span class="brand-text">
+          <span class="brand-title">我在哪一圈？</span>
+          <span class="brand-sub">北大世界体系地图</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="#atlas">地图</a>
+        <a href="#theory">理论透镜</a>
+        <a href="#mobility">流动性</a>
+        <a href="#method">方法与证据</a>
+        <a href="#limits">局限与修正</a>
+        <a href="#about">创作说明</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn-ink btn-sm" href="#atlas">开始读图 <span aria-hidden="true">→</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>北京大学 · 区域国别学概论 · 期末交互地图</p>
+          <h1 id="heroTitle" class="hero-title">
+            <span class="line">我在</span>
+            <span class="line">哪一<span class="ring-char">圈<svg class="ring-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="27"/></svg></span>？</span>
+          </h1>
+          <p class="hero-lead">把沃勒斯坦的世界体系，折叠进燕园的一张地图。<br>半径是位置，方位是目光；<strong>换一把尺，位置就会移动。</strong></p>
+          <p class="hero-desc">如果“中心 / 半边缘 / 边缘”不只属于国家，也属于院系、专业与每一个填志愿的人——我们能不能把评价的尺子夺回来，自己决定往哪一圈走？</p>
+          <div class="hero-cta">
+            <a class="btn btn-ink btn-lg" href="#atlas">进入交互地图 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about">先读创作说明</a>
+          </div>
+          <dl class="hero-stats" aria-label="作品概览">
+            <div><dt>40</dt><dd>个国家<br><span>三层世界</span></dd></div>
+            <div><dt>14</dt><dd>个北大节点<br><span>三层学科</span></dd></div>
+            <div><dt>5</dt><dd>把观察透镜<br><span>可自定义权重</span></dd></div>
+            <div><dt>16</dt><dd>条燕园连线<br><span>可点击追溯</span></dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-plate" aria-label="图版：以燕园为原点的三层同心圆示意">
+          <div class="plate-frame">
+            <div class="plate-meta"><span>PLATE 01</span><span>图版 · 示意</span></div>
+            <svg class="plate-svg" viewBox="0 0 560 560" role="img" aria-label="以燕园为圆心的中心、半边缘、边缘三层同心圆，散布着美国、法国、中国、印度尼西亚、刚果（金）、越南等节点">
+              <defs>
+                <radialGradient id="plateCore" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D9A095" stop-opacity=".85"/>
+                  <stop offset="100%" stop-color="#E6BCB2" stop-opacity=".65"/>
+                </radialGradient>
+              </defs>
+              <!-- 方位刻度 -->
+              <g class="plate-ticks" aria-hidden="true">
+                <circle cx="280" cy="280" r="238" class="tick-ring"/>
+                <g id="plateTicks"></g>
+              </g>
+              <!-- 三层环 -->
+              <circle cx="280" cy="280" r="212" fill="#C4D4E0" opacity=".62"/>
+              <circle cx="280" cy="280" r="212" fill="none" stroke="#1B1F2A" stroke-opacity=".38" stroke-width="1"/>
+              <circle cx="280" cy="280" r="143" fill="#EAD1A0" opacity=".82"/>
+              <circle cx="280" cy="280" r="143" fill="none" stroke="#1B1F2A" stroke-opacity=".38" stroke-width="1"/>
+              <circle cx="280" cy="280" r="76" fill="url(#plateCore)"/>
+              <circle cx="280" cy="280" r="76" fill="none" stroke="#1B1F2A" stroke-opacity=".35" stroke-width="1"/>
+              <circle cx="280" cy="280" r="170" fill="none" stroke="#1B1F2A" stroke-opacity=".12" stroke-dasharray="2 5"/>
+              <!-- 环名 -->
+              <g class="plate-ringnames" aria-hidden="true">
+                <text x="373" y="440" text-anchor="middle">边缘</text>
+                <text x="373" y="455" text-anchor="middle" class="en">PERIPHERY</text>
+                <text x="339" y="382" text-anchor="middle">半边缘</text>
+                <text x="339" y="396" text-anchor="middle" class="en">SEMI</text>
+                <text x="308" y="327" text-anchor="middle">中心</text>
+                <text x="308" y="341" text-anchor="middle" class="en">CORE</text>
+              </g>
+              <!-- 节点（由数据示意角度计算） -->
+              <g class="plate-dots" aria-hidden="true">
+                <!-- core r=76 -->
+                <circle cx="322" cy="212" r="5" class="dot core"/><text x="331" y="212" class="lbl">美国</text>
+                <circle cx="232" cy="222" r="5" class="dot core"/><text x="222" y="222" class="lbl end">法国</text>
+                <circle cx="354" cy="279" r="4" class="dot core"/>
+                <circle cx="214" cy="242" r="4" class="dot core"/>
+                <circle cx="259" cy="206" r="4" class="dot core"/>
+                <circle cx="307" cy="299" r="4" class="dot core"/>
+                <!-- semi r=143 -->
+                <circle cx="280" cy="137" r="5.5" class="dot semi"/><text x="280" y="122" class="lbl" text-anchor="middle">中国</text>
+                <circle cx="339" cy="169" r="4" class="dot semi"/>
+                <circle cx="205" cy="343" r="4" class="dot semi"/>
+                <circle cx="397" cy="317" r="5" class="dot semi"/><text x="407" y="322" class="lbl">印尼</text>
+                <circle cx="190" cy="192" r="4" class="dot semi"/><text x="180" y="191" class="lbl end">巴西</text>
+                <circle cx="170" cy="389" r="4" class="dot semi"/>
+                <!-- periphery r=212 -->
+                <circle cx="214" cy="486" r="5" class="dot peri"/><text x="214" y="510" class="lbl" text-anchor="middle">越南</text>
+                <circle cx="118" cy="406" r="5" class="dot peri"/><text x="108" y="425" class="lbl end">刚果（金）</text>
+                <circle cx="275" cy="492" r="4" class="dot peri"/>
+                <circle cx="356" cy="83" r="4" class="dot peri"/><text x="366" y="82" class="lbl">玻利维亚</text>
+                <circle cx="144" cy="440" r="4" class="dot peri"/>
+              </g>
+              <!-- 中心 -->
+              <g class="plate-center">
+                <circle cx="280" cy="280" r="27" fill="#F4EFE4" stroke="#1B1F2A" stroke-width="1.5"/>
+                <circle cx="280" cy="280" r="23" fill="none" stroke="#A83226" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 3"/>
+                <text x="280" y="283" text-anchor="middle" class="center-name">燕园</text>
+                <text x="280" y="300" text-anchor="middle" class="center-coord">39.99°N 116.31°E</text>
+              </g>
+              <!-- 指北针 -->
+              <g class="plate-compass" transform="translate(496,72)" aria-hidden="true">
+                <path d="M0,-22 L7,6 L0,1 L-7,6 Z" fill="#A83226"/>
+                <text x="0" y="-28" text-anchor="middle">N</text>
+              </g>
+            </svg>
+            <figcaption class="plate-caption">
+              <span>半径 = 体系位置</span><span>方位 = 从燕园看出去的方向</span>
+            </figcaption>
+          </div>
+          <p class="plate-note">图版示意：现实世界的 40 个国家，按“中心—半边缘—边缘”落位；实际地图可切换为“燕园学科”层。</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ATLAS ============ -->
+    <section class="section atlas-section" id="atlas" aria-labelledby="atlasTitle">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>01</span> 读图 / READING THE ATLAS</p>
+            <h2 id="atlasTitle">同一组同心圆，<br>两个世界。</h2>
+          </div>
+          <p class="section-lead">外圈不是地理距离，而是“体系位置”。<strong>现实世界</strong>里，40 个国家按中心—半边缘—边缘落位；<strong>燕园学科</strong>里，14 个院系与项目被放进同一套坐标。点节点看理由，点连线看关系，换透镜看位置如何移动。</p>
+        </header>
+
+        <div class="atlas-shell">
+          <div class="atlas-toolbar">
+            <div class="layer-tabs" role="tablist" aria-label="选择地图层">
+              <button class="layer-tab is-active" role="tab" aria-selected="true" data-layer="world" id="tabWorld" aria-controls="atlasSvg">
+                <span class="tab-no">A</span>
+                <span class="tab-main">现实世界</span>
+                <span class="tab-sub">40 个国家 · 三层世界</span>
+              </button>
+              <button class="layer-tab" role="tab" aria-selected="false" data-layer="pku" id="tabPku" aria-controls="atlasSvg">
+                <span class="tab-no">B</span>
+                <span class="tab-main">燕园学科</span>
+                <span class="tab-sub">14 个节点 · 五把尺</span>
+              </button>
+            </div>
+            <div class="atlas-tools">
+              <div class="lens-bar" id="lensBar" aria-label="选择观察透镜"></div>
+              <button class="tool-btn is-on" id="meToggle" type="button" aria-pressed="true" title="显示或隐藏“我的位置”">
+                <span class="tool-dot" aria-hidden="true"></span>我的位置
+              </button>
+              <button class="tool-btn" id="resetBtn" type="button" title="回到初始状态">重置</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="filterBar" role="group" aria-label="筛选关系类型"></div>
+
+          <div class="atlas-body">
+            <div class="map-pane">
+              <div class="map-topline">
+                <span id="mapPlateLabel">图版 02 · 现实世界</span>
+                <span class="map-coord">以燕园为原点 · 半径编码体系位置</span>
+              </div>
+              <div class="map-scroll" id="mapScroll">
+                <div class="map-wrap" id="mapWrap">
+                  <svg id="atlasSvg" viewBox="0 0 960 960" role="img" aria-labelledby="svgTitle svgDesc" tabindex="-1">
+                    <title id="svgTitle">北大世界体系地图</title>
+                    <desc id="svgDesc">以燕园为原点的三层同心圆地图。可切换现实世界与燕园学科两层，点击节点或连线查看详情。</desc>
+                  </svg>
+                </div>
+              </div>
+              <p class="map-swipe-hint" aria-hidden="true">← 左右滑动读图 →</p>
+              <div class="map-legend" id="mapLegend" aria-label="图例"></div>
+              <div class="map-foot">
+                <p id="mapHint">提示：悬停看关系，点击看详情；点击连线可查看关系说明与理论读法。</p>
+                <p class="map-caveat" id="mapCaveat"></p>
+              </div>
+            </div>
+
+            <aside class="panel-pane" aria-label="详情面板">
+              <div class="detail-panel" id="detailPanel" aria-live="polite"></div>
+            </aside>
+          </div>
+        </div>
+        <p class="atlas-disclaimer"><strong>读图前请知悉：</strong>国家分层沿用课程讨论稿名单；方位为从燕园看出去的近似方向，为避免重叠做过微调，不是精确地图。学科分数是作者的课堂编码，不是官方排名；“外院在边缘”是市场热度尺度的结果，不是对学科价值的判断。</p>
+      </div>
+    </section>
+
+    <!-- ============ THEORY ============ -->
+    <section class="section theory-section" id="theory" aria-labelledby="theoryTitle">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>02</span> 理论透镜 / SIX LENSES</p>
+            <h2 id="theoryTitle">沃勒斯坦的六个关键词，<br>各有一条线。</h2>
+          </div>
+          <p class="section-lead">理论不是贴在图旁边的装饰。每一条论述都对应地图上的一种关系、一个透镜或一段时间；点“在地图上看”，可以直接跳到图里验证。</p>
+        </header>
+        <div class="theory-grid" id="theoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ MOBILITY ============ -->
+    <section class="section mobility-section" id="mobility" aria-labelledby="mobilityTitle">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>03</span> 流动性 / MOBILITY</p>
+            <h2 id="mobilityTitle">没有永远的中心：<br>谁在上升，谁在下滑？</h2>
+          </div>
+          <p class="section-lead">世界体系的层级不是固定的。拖动时间轴，看 2000–2026 年间样本国家与燕园学科如何换位；再看三个“如果……那么……”的情景——它们是条件句，不是预言。</p>
+        </header>
+        <div class="mobility-card" id="mobilityApp"></div>
+        <div class="mobility-bottom">
+          <div class="vars-card">
+            <p class="mini-kicker">历史演进的三个分析变量</p>
+            <div id="mobilityVars" class="vars-grid"></div>
+          </div>
+          <div class="scenarios" id="mobilityScenarios"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ METHOD ============ -->
+    <section class="section method-section" id="method" aria-labelledby="methodTitle">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>04</span> 方法与证据 / METHOD</p>
+            <h2 id="methodTitle">先公开尺子，<br>再谈谁在中心。</h2>
+          </div>
+          <p class="section-lead" id="methodIntro"></p>
+        </header>
+
+        <div class="method-top">
+          <div class="method-dims">
+            <div class="dims-head"><span>五个维度</span><span>默认权重</span></div>
+            <div id="methodDims"></div>
+            <div class="rubric">
+              <p class="mini-kicker">1–5 分编码规则</p>
+              <div id="rubricList"></div>
+            </div>
+            <p class="formula" id="methodFormula"></p>
+          </div>
+
+          <div class="lab-card" id="weightLab">
+            <div class="lab-head">
+              <div>
+                <p class="mini-kicker">权重实验室</p>
+                <h3>换你当一回编者</h3>
+              </div>
+              <span class="lab-badge">LIVE</span>
+            </div>
+            <p class="lab-desc">拖动滑块，改变五个维度的重要性。分数与位置会实时重排——你会发现“谁在中心”并不是事实，而是权重选择的结果。</p>
+            <div class="lab-presets" id="labPresets"></div>
+            <div class="lab-sliders" id="labSliders"></div>
+            <div class="lab-total" id="labTotal"></div>
+            <div class="lab-result" id="labResult"></div>
+            <div class="lab-actions">
+              <button class="btn btn-ink btn-block" id="applyWeights" type="button">带着这套权重回到地图 <span aria-hidden="true">↗</span></button>
+              <button class="text-btn" id="resetWeights" type="button">恢复默认权重</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <div class="table-head">
+            <div>
+              <p class="mini-kicker">评分矩阵</p>
+              <h3>14 个节点的五维得分</h3>
+            </div>
+            <p class="table-tip">点击任意一行，在地图上定位该节点。分数为作者课堂编码，可复核、可争论。</p>
+          </div>
+          <div class="table-scroll"><table class="score-table" id="scoreTable"></table></div>
+          <p class="method-caveat" id="methodCaveat"></p>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="linknote-card">
+            <p class="mini-kicker">关于证据级别</p>
+            <p id="linkNote"></p>
+          </div>
+          <div class="sources-card">
+            <p class="mini-kicker">参考来源</p>
+            <ol id="sourceList"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIMITS ============ -->
+    <section class="section limits-section" id="limits" aria-labelledby="limitsTitle">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>05</span> 局限与修正 / LIMITS</p>
+            <h2 id="limitsTitle">一张会承认自己<br>局限的地图。</h2>
+          </div>
+          <p class="section-lead">任何模型都有代价。把学科塞进世界体系，会带来七类问题；重要的不是假装没有，而是说明它、修正它，并让读者看见修正的痕迹。</p>
+        </header>
+        <div class="limits-grid" id="limitGrid"></div>
+        <blockquote class="manifesto">
+          <p>“地图不是榜单。榜单告诉你谁高谁低；地图告诉你——<em>你在哪里，哪些线连着别处，哪些线可以走。</em>”</p>
+          <footer>本图的用途：批判性自我定位，而不是给院系排座次。</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>06</span> 创作说明 / ARTIST'S NOTE</p>
+            <h2 id="aboutTitle">我就在图的边缘，<br>正沿一条虚线移动。</h2>
+          </div>
+          <p class="section-lead">这幅地图不是“客观”的第三视角。作者的位置、语言与焦虑，就是构图的一部分。</p>
+        </header>
+
+        <div class="about-grid">
+          <article class="about-statement">
+            <p class="statement-eyebrow" id="personalEyebrow"></p>
+            <div id="personalParagraphs"></div>
+            <p class="statement-sign" id="personalSign"></p>
+            <div class="statement-rule" aria-hidden="true"></div>
+            <h3 class="about-subtitle">这张图怎么读？四条路径</h3>
+            <ol class="howto">
+              <li><span class="howto-no">A</span><div><strong>看一条连线。</strong>点击燕园层的“区研院—光华”，看一次真实的企业出海工作坊如何把区域知识与经管实务接起来。</div></li>
+              <li><span class="howto-no">B</span><div><strong>看一个反差。</strong>把透镜从“综合”切到“学术声誉”，看外院、城环、马院如何从边缘移动到中心。</div></li>
+              <li><span class="howto-no">C</span><div><strong>看一次流动。</strong>在“流动性”里拖动 2000–2026 时间轴，看中国、韩国、新加坡与外语、金融、区研院的位置变化。</div></li>
+              <li><span class="howto-no">D</span><div><strong>夺回尺子。</strong>去“方法与证据”拖动五个权重滑块，带着你自己的权重回到地图。</div></li>
+            </ol>
+          </article>
+
+          <aside class="about-side">
+            <div class="side-card">
+              <p class="mini-kicker">作品档案</p>
+              <dl class="archive">
+                <div><dt>课程</dt><dd>区域国别学概论 · 期末地图作业</dd></div>
+                <div><dt>形式</dt><dd>交互式网页地图（单页静态应用）</dd></div>
+                <div><dt>理论</dt><dd>沃勒斯坦世界体系论：中心—半边缘—边缘</dd></div>
+                <div><dt>数据</dt><dd>40 个国家 · 14 个燕园节点 · 16 条燕园连线 · 26 条世界连线</dd></div>
+                <div><dt>透镜</dt><dd>综合 + 市场热度 / 学术声誉 / 国际能见度 / 国家战略 / 平台资源 + 自定义</dd></div>
+                <div><dt>技术</dt><dd>原生 HTML / CSS / JavaScript，无框架、无外部依赖，可离线打开</dd></div>
+                <div><dt>更新</dt><dd>2026 年 12 月</dd></div>
+              </dl>
+            </div>
+            <div class="side-card side-quote">
+              <p class="mini-kicker">一句话</p>
+              <blockquote>“世界体系是一个社会体系，它具有范围、结构、成员集团、合理规则和凝聚力。世界体系的生命力由各种冲突构成。”</blockquote>
+              <cite>—— 伊曼纽尔·沃勒斯坦</cite>
+            </div>
+            <div class="side-card">
+              <p class="mini-kicker">制作与 AI 使用说明</p>
+              <p class="side-note">本图的选题、分类初稿与个人叙述由作者提出；网页实现、数据整理与文字润色在 AI 辅助下完成。所有事实性信息均附来源链接，编码与观点由作者核对并负责。若课程对 AI 使用披露有具体要求，以课程规定为准。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <span class="brand-seal" aria-hidden="true">燕园</span>
+        <div>
+          <p class="foot-title">我在哪一圈？——北大世界体系地图</p>
+          <p class="foot-sub">以燕园为原点 · 以关系为经纬 · 区域国别学概论期末作业 · 2026 年 12 月</p>
+        </div>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#atlas">地图</a><a href="#theory">理论</a><a href="#mobility">流动性</a><a href="#method">方法</a><a href="#limits">局限</a><a href="#about">说明</a>
+      </nav>
+      <p class="foot-note">本图为课程作业，不构成官方排名、学科评估或对任何国家、院系、个人的价值判断。数据与文字截至 2026 年 12 月。</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
